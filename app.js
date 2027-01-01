@@ -548,11 +548,12 @@
 
   const seconds = stage => `${(stage.millis / 1000).toFixed(2)}s`;
 
-  // ---- Notes on hover, focus or a tap: what a run's time means, and what async twins are -------------------------
+  // ---- Notes on hover, focus or a tap: what a run's time means, what an example is, and what async twins are -----
 
   const tip = $("#tip");
   const tipLink = $("#tip-link");
   const twinsBox = $("#twins-box");
+  const exampleWord = $("#example-word");
   let tipFor = null;
   let tipLeaves = 0;
 
@@ -594,6 +595,10 @@
     hideHint();
     const about = twinsBox.querySelector("a");
     showTip(twinsBox, $("#twins-about").textContent, { text: "Read about async twins", href: about.href });
+  }
+
+  function showExampleTip() {
+    showTip(exampleWord, $("#examples-about").textContent, { text: "Read about the limits", href: "about.html" });
   }
 
   // A time's note is above it. One with a link is below, where the box has room.
@@ -642,9 +647,13 @@
   twinsBox.addEventListener("pointerleave", leaveTip);
   twinsBox.addEventListener("focusin", event => { if (event.target.matches(":focus-visible")) showTwinsTip(); });
   twinsBox.addEventListener("focusout", event => { if (!tip.contains(event.relatedTarget)) hideTip(); });
+  exampleWord.addEventListener("pointerenter", showExampleTip);
+  exampleWord.addEventListener("pointerleave", leaveTip);
+  exampleWord.addEventListener("click", showExampleTip);
+  $("#example-select").addEventListener("change", hideTip);
   tip.addEventListener("pointerenter", () => clearTimeout(tipLeaves));
   tip.addEventListener("pointerleave", leaveTip);
-  document.addEventListener("pointerdown", event => { if (!event.target.closest(".output-timing, #twins-box, #tip")) hideTip(); });
+  document.addEventListener("pointerdown", event => { if (!event.target.closest(".output-timing, #example-word, #twins-box, #tip")) hideTip(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape") hideTip(); });
   window.addEventListener("resize", hideTip);
   window.addEventListener("scroll", hideTip);
@@ -667,7 +676,7 @@
     hint.querySelector("span").textContent = hints[example.name];
     hint.hidden = false;
     placeHint();
-    hintEnds = setTimeout(hideHint, 10000);
+    hintEnds = setTimeout(hideHint, 20000);
   }
 
   // The arrow ends at the box, and leaves the hint near its middle.
@@ -676,8 +685,8 @@
     const arrow = hint.querySelector("svg");
     const at = twins.getBoundingClientRect();
     const end = at.left + at.width / 2;
-    placeInWindow(hint, end - hint.offsetWidth / 2 - 30, at.bottom + 42);
-    arrow.style.left = `${end - 35 - hint.getBoundingClientRect().left}px`;
+    placeInWindow(hint, end - hint.offsetWidth / 2 - 30, Math.round(at.bottom + 42));
+    arrow.style.left = `${end - 35 - hint.clientLeft - hint.getBoundingClientRect().left}px`;
   }
 
   function hideHint() {

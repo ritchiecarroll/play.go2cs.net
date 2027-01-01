@@ -721,7 +721,7 @@ html[data-theme="light"] .output-timing.faster::before {
   outline-offset: -2px;
 }
 
-/* The note of a time or of the Async twins box, and the hint that points to that box. */
+/* The note of a time, of the word Example or of the Async twins box, and the hint that points to that box. */
 .tip {
   position: fixed;
   z-index: 10;
@@ -762,15 +762,16 @@ html[data-theme="light"] .tip a {
 .twins-hint {
   max-width: min(330px, calc(100vw - 16px));
   white-space: normal;
-  border-color: var(--cs-light);
+  border: 2px solid var(--cs-light);
 }
 
+/* The arrow starts in the middle of the border's line and is as thick, so that it grows out of the border. */
 .twins-hint svg {
   position: absolute;
   bottom: 100%;
   fill: none;
   stroke: var(--cs-light);
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -884,6 +885,13 @@ html[data-theme="light"] .tip a {
   gap: 6px;
   color: #fff;
   font-size: 11px;
+}
+
+/* The word has a note, and the same mark for it as a run's time. */
+#example-word {
+  cursor: help;
+  text-decoration: underline dotted 1.5px rgba(255, 255, 255, .7);
+  text-underline-offset: 4px;
 }
 
 .example-picker select {
